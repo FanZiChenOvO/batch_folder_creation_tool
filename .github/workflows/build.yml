@@ -26,11 +26,11 @@ jobs:
         working-directory: src
         run: python -m PyInstaller --noconfirm --clean DirTemplateStudio.spec
 
-      - name: Collect artifact
+      - name: Stage artifact
         shell: bash
         run: |
           ls -lh src/dist
-          cp "src/dist/目录模板工坊.exe" "目录模板工坊.exe"
+          cp src/dist/*.exe "目录模板工坊.exe"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -40,7 +40,10 @@ jobs:
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: 目录模板工坊.exe
-          generate_release_notes: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "目录模板工坊.exe" \
+            --title "目录模板工坊 $GITHUB_REF_NAME" \
+            --generate-notes
