@@ -7,7 +7,7 @@
 
 ## 直接使用
 
-到 [Releases](https://github.com/FanZiChenOvO/batch_folder_creation_tool/releases) 下载 `目录模板工坊.exe`，双击即可，**不需要安装 Python**。
+到 [Releases](https://github.com/FanZiChenOvO/batch_folder_creation_tool/releases) 下载 `DirTemplateStudio.exe`，双击即可，**不需要安装 Python**（文件名可以随意改成中文，程序与文件名无关）。
 
 - 首次运行若被 Windows Defender 拦住（打包程序的常见误报），点「更多信息 → 仍要运行」。
 - 模板和设置保存在 exe 同目录的 `templates.json`。**exe 放哪，配置就在哪**，想挪位置请整个文件夹一起挪。
