@@ -12,7 +12,7 @@ VSVersionInfo(
   kids=[
     StringFileInfo([
       StringTable('080404B0', [
-        StringStruct('CompanyName', '春泥家'),
+        StringStruct('CompanyName', '目录模板工坊'),
         StringStruct('FileDescription', '目录模板工坊 - 批量生成目录结构'),
         StringStruct('FileVersion', '1.0.0'),
         StringStruct('InternalName', 'DirTemplateStudio'),

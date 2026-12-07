@@ -26,7 +26,7 @@
     python new_project.py --list
     python new_project.py --date 2026-12-07 --count 3
     python new_project.py --template "月份31天" --date 202612 --dry-run
-    python new_project.py --import "E:\\jianji\\261117" --save-as "藕粉9段"
+    python new_project.py --import "D:\\视频项目\\261117" --save-as "九段结构"
 """
 
 from __future__ import annotations
@@ -52,7 +52,8 @@ else:
     SCRIPT_DIR = _parent if os.path.exists(os.path.join(_parent, "templates.json")) else _here
 TEMPLATES_FILE = os.path.join(SCRIPT_DIR, "templates.json")
 LOG_FILE = os.path.join(SCRIPT_DIR, "运行日志.txt")
-DEFAULT_ROOT = r"E:\jianji"
+# 默认根目录：用户主目录，界面上可改，改完会记住
+DEFAULT_ROOT = os.path.expanduser("~")
 
 DATE_TOKEN = "{date}"
 INDEX_TOKEN = "{n}"
@@ -61,7 +62,7 @@ INDEX_RE = re.compile(r"\{n(?::(\d+))?\}")
 
 INVALID_CHARS = r'[\\/:*?"<>|]'
 
-DEFAULT_TEMPLATE_NAME = "藕粉作品(9段)"
+DEFAULT_TEMPLATE_NAME = "视频作品(9段)"
 DEFAULT_TEMPLATE_TEXT = """# 行尾带 / 是文件夹，不带是空文件；{date}=日期，{n}=序号
 {date}/
   作品{n}/

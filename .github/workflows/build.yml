@@ -1,0 +1,46 @@
+name: Build EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Build
+        working-directory: src
+        run: python -m PyInstaller --noconfirm --clean DirTemplateStudio.spec
+
+      - name: Collect artifact
+        shell: bash
+        run: |
+          ls -lh src/dist
+          cp "src/dist/目录模板工坊.exe" "目录模板工坊.exe"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 目录模板工坊
+          path: 目录模板工坊.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: 目录模板工坊.exe
+          generate_release_notes: true

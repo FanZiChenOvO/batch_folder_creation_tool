@@ -7,10 +7,11 @@
 
 ## 直接使用
 
-下载仓库里的 `目录模板工坊.exe`，双击即可，**不需要安装 Python**。
+到 [Releases](https://github.com/FanZiChenOvO/batch_folder_creation_tool/releases) 下载 `目录模板工坊.exe`，双击即可，**不需要安装 Python**。
 
 - 首次运行若被 Windows Defender 拦住（打包程序的常见误报），点「更多信息 → 仍要运行」。
 - 模板和设置保存在 exe 同目录的 `templates.json`。**exe 放哪，配置就在哪**，想挪位置请整个文件夹一起挪。
+- 仓库里不放 exe（二进制会让历史迅速膨胀），每次打 tag 由 GitHub Actions 自动构建并发布。
 
 ## 界面
 
@@ -89,7 +90,7 @@
 
 ```text
 _工具/
-├── 目录模板工坊.exe        主程序
+├── 目录模板工坊.exe        主程序（从 Releases 下载，不进仓库）
 ├── templates.json          模板与设置（首次运行自动生成，不随仓库发布）
 ├── 使用说明.txt
 ├── 备用-源码启动.bat        exe 被拦时的退路
@@ -114,8 +115,8 @@ python src/new_project.py
 
 ```bash
 python src/new_project.py --list
-python src/new_project.py --template "藕粉作品(9段)" --count 3
-python src/new_project.py --root "E:\jianji" --date 261207 --count 3 --dry-run
+python src/new_project.py --template "视频作品(9段)" --count 3
+python src/new_project.py --root "D:\视频项目" --date 261207 --count 3 --dry-run
 python src/new_project.py --date-format "YYYY-MM-DD" --count 3
 ```
 
